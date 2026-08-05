@@ -2,14 +2,15 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        EventManagement management = new EventManagement();
+        ChatManagement chat = new ChatManagement();
         Scanner sc = new Scanner(System.in);
 
         while (true) {
-            System.out.println("\n--- EVENT MANAGEMENT SYSTEM ---");
-            System.out.println("1. Thêm sự kiện");
-            System.out.println("2. Hiển thị danh sách sự kiện");
-            System.out.println("3. Kiểm tra trạng thái sự kiện");
+            System.out.println("\n--- CONSOLE CHAT APPLICATION ---");
+            System.out.println("1. Gửi tin nhắn");
+            System.out.println("2. Xem lịch sử chat");
+            System.out.println("3. Lọc tin nhắn theo người gửi");
+            System.out.println("4. Lọc tin nhắn theo ngày");
             System.out.println("0. Thoát");
             System.out.print("Lựa chọn của bạn: ");
 
@@ -18,20 +19,21 @@ public class Main {
             try {
                 choice = Integer.parseInt(choiceInput);
             } catch (NumberFormatException e) {
-                System.out.println("Vui lòng nhập số từ 0 -> 3!");
+                System.out.println("Vui lòng nhập số từ 0 -> 4!");
                 continue;
             }
 
             switch (choice) {
-                case 1 -> management.addEvent(sc);
-                case 2 -> management.showAllEvents();
-                case 3 -> management.checkEventStatus(sc);
+                case 1 -> chat.sendMessage(sc);
+                case 2 -> chat.showHistory();
+                case 3 -> chat.filterBySender(sc);
+                case 4 -> chat.filterByDate(sc);
                 case 0 -> {
                     System.out.println("Tạm biệt!");
                     sc.close();
                     return;
                 }
-                default -> System.out.println("Vui lòng nhập từ 0 -> 3!");
+                default -> System.out.println("Vui lòng nhập từ 0 -> 4!");
             }
         }
     }
