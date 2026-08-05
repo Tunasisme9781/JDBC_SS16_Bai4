@@ -1,50 +1,33 @@
-import java.util.HashMap;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
 public class Validate {
-
-    public static int inputInt(Scanner sc, String prompt) throws InvalidInputException {
-        System.out.print(prompt);
-        String input = sc.nextLine().trim();
-        try {
-            return Integer.parseInt(input);
-        } catch (NumberFormatException e) {
-            throw new InvalidInputException("Id phải là số nguyên hợp lệ!");
-        }
-    }
-
-    public static double inputPrice(Scanner sc, String prompt) throws InvalidInputException {
-        System.out.print(prompt);
-        String input = sc.nextLine().trim();
-        try {
-            double price = Double.parseDouble(input);
-            if (price < 0) {
-                throw new InvalidInputException("Giá sản phẩm phải >= 0!");
-            }
-            return price;
-        } catch (NumberFormatException e) {
-            throw new InvalidInputException("Giá phải là số hợp lệ!");
-        }
-    }
+    private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
     public static String inputName(Scanner sc, String prompt) throws InvalidInputException {
         System.out.print(prompt);
         String name = sc.nextLine().trim();
         if (name.isEmpty()) {
-            throw new InvalidInputException("Tên sản phẩm không được để trống!");
+            throw new InvalidInputException("Tên sự kiện không được để trống!");
         }
         return name;
     }
 
-    public static void checkIdNotExists(HashMap<Integer, Product> products, int id) throws InvalidInputException {
-        if (products.containsKey(id)) {
-            throw new InvalidInputException("Id " + id + " đã tồn tại! Vui lòng nhập id khác.");
+    public static LocalDateTime inputDateTime(Scanner sc, String prompt) throws InvalidInputException {
+        System.out.print(prompt);
+        String input = sc.nextLine().trim();
+        try {
+            return LocalDateTime.parse(input, FORMATTER);
+        } catch (DateTimeParseException e) {
+            throw new InvalidInputException("Định dạng ngày giờ không hợp lệ! Vui lòng nhập theo dd/MM/yyyy HH:mm");
         }
     }
 
-    public static void checkIdExists(HashMap<Integer, Product> products, int id) throws InvalidInputException {
-        if (!products.containsKey(id)) {
-            throw new InvalidInputException("Không tìm thấy sản phẩm với id = " + id + "!");
+    public static void checkEndAfterStart(LocalDateTime start, LocalDateTime end) throws InvalidInputException {
+        if (!end.isAfter(start)) {
+            throw new InvalidInputException("Thời gian kết thúc phải sau thời gian bắt đầu!");
         }
     }
 }
